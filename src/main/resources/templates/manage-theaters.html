@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Theaters | BookMyTicket</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap"
+	rel="stylesheet">
+
+<style>
+:root {
+  --bg: #020617;
+  --card: #0f172a;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+
+  --accent: #e11d48;
+  --accent-glow: rgba(225,29,72,0.4);
+  --danger: #ef4444;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: var(--text);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #020617;
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+}
+
+.navbar-brand {
+  font-weight: 900;
+  color: var(--accent) !important;
+}
+
+.nav-link {
+  color: var(--muted) !important;
+}
+
+.nav-link:hover {
+  color: var(--accent) !important;
+}
+
+/* ===== CONTAINER ===== */
+.admin-container {
+  max-width: 1300px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+/* ===== HEADER ===== */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.admin-header h1 {
+  font-size: 1.9rem;
+  font-weight: 900;
+}
+
+/* ADD BUTTON */
+.add-btn {
+  background: var(--accent);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.add-btn:hover {
+  background: #be123c;
+  box-shadow: 0 10px 30px var(--accent-glow);
+}
+
+/* ===== GRID ===== */
+.theaters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* ===== CARD ===== */
+.theater-card {
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.theater-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+}
+
+/* IMAGE */
+.theater-image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+/* CONTENT */
+.theater-content {
+  padding: 18px;
+}
+
+.theater-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* INFO */
+.info-item {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* SCREEN COUNT */
+.screen-count {
+  display: inline-block;
+  background: rgba(225,29,72,0.15);
+  color: var(--accent);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* ===== ACTIONS ===== */
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.btn-action {
+  padding: 7px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+/* edit */
+.btn-edit {
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.btn-edit:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* location */
+.btn-location {
+  border: 1px solid #64748b;
+  color: #64748b;
+}
+
+.btn-location:hover {
+  border-color: white;
+  color: white;
+}
+
+/* screens */
+.btn-screens {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn-screens:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* delete */
+.btn-delete {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
+
+.btn-delete:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* ===== EMPTY ===== */
+.empty-state {
+  text-align: center;
+  padding: 80px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.empty-state h2 {
+  font-weight: 900;
+}
+
+.empty-state p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .card-actions {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+	<nav class="navbar navbar-expand-lg">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="/">🎬 BookMyTicket</a>
+			<div class="collapse navbar-collapse">
+				<ul class="navbar-nav ms-auto">
+					<li class="nav-item"><a class="nav-link" href="/manage-users">Users</a></li>
+					<li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<div class="admin-container">
+
+		<div class="admin-header">
+			<h1>🏛️ Manage Theaters</h1>
+			<a href="/add-theater" class="add-btn">+ Add Theater</a>
+		</div>
+
+		<!-- EMPTY -->
+		<div th:if="${theaters.isEmpty()}" class="empty-state">
+			<h2>No Theaters Found</h2>
+			<p>Add your first theater to start managing screens & shows.</p>
+			<a href="/add-theater" class="add-btn">+ Add First Theater</a>
+		</div>
+
+		<!-- GRID -->
+		<div th:if="${!theaters.isEmpty()}" class="theaters-grid">
+			<div th:each="theater:${theaters}" class="theater-card">
+				<img th:src="${theater.imageLocation}" class="theater-image">
+
+				<div class="theater-content">
+					<div class="theater-name" th:text="${theater.name}"></div>
+
+					<div class="info-item">
+						<span>📍</span> <span th:text="${theater.address}"></span>
+					</div>
+
+					<div class="screen-count"
+						th:text="'Screens: '+${theater.screenCount}"></div>
+
+					<div class="card-actions">
+						<a th:href="'/edit-theater/'+${theater.id}"
+							class="btn-action btn-edit">Edit</a> <a
+							th:href="${theater.locationLink}" target="_blank"
+							class="btn-action btn-location">Location</a> <a
+							th:href="'/manage-screens/'+${theater.id}"
+							class="btn-action btn-screens">Screens</a> <a
+							th:href="'/delete-theater/'+${theater.id}"
+							onclick="return confirm('Delete this theater?');"
+							class="btn-action btn-delete">Delete</a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+</body>
+</html>

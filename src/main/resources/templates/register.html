@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | BookMyTicket</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap"
+	rel="stylesheet">
+
+<style>
+:root {
+  --bg: #020617;
+  --card: #0f172a;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+
+  --accent: #e11d48;
+  --accent-glow: rgba(225, 29, 72, 0.5);
+}
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(to right, #020617 50%, #050b1a 50%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color:  #ffff;
+}
+
+/* ===== CARD ===== */
+.register-box {
+  width: 100%;
+  max-width: 450px;
+  padding: 40px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.9);
+  position: relative;
+}
+
+/* glowing border effect */
+.register-box::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, transparent, var(--accent), transparent);
+  opacity: 0.3;
+  z-index: -1;
+}
+
+/* ===== TITLE ===== */
+.register-box h3 {
+  text-align: left;
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 25px;
+}
+
+/* ===== FORM ===== */
+.form-label {
+  font-size: 0.8rem;
+  color:  #ffff;
+  margin-bottom: 4px;
+}
+
+/* INPUT STYLE */
+.form-control {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  border-radius: 0;
+  padding: 10px 5px;
+
+  color: #ffffff !important;     /* ✅ FORCE WHITE */
+  caret-color: #ffffff;          /* ✅ cursor also white */
+
+  transition: 0.3s;
+}
+
+.form-control::placeholder {
+  color: #ffff;
+}
+
+/* glowing focus */
+.form-control:focus {
+  outline: none;
+  border-color:  #ffff;
+  box-shadow: 0 5px 15px var(--accent-glow);
+  background: transparent;
+}
+
+/* ===== ERROR ===== */
+.error-text {
+  font-size: 0.75rem;
+  color: #ef4444;
+  margin-top: 3px;
+}
+
+/* ===== CHECKBOX ===== */
+.form-check-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.form-check-input {
+  accent-color:  #ffff;
+}
+
+/* ===== BUTTON ===== */
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 30px;
+  border: none;
+  background: var(--accent);
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #be123c;
+  box-shadow: 0 10px 30px var(--accent-glow);
+}
+
+/* ===== LINK ===== */
+.small-link {
+  margin-top: 15px;
+  font-size: 0.85rem;
+  color:  #ffff;
+}
+
+.small-link a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ===== TOAST ===== */
+.toastify {
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px) {
+  body {
+    background: #020617;
+  }
+
+  .register-box {
+    padding: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+	<!-- TOASTS -->
+	<div class="toastify-container">
+		<div th:if="${pass}" class="toastify success">
+			<span th:text="${pass}"></span>
+		</div>
+		<div th:if="${fail}" class="toastify error">
+			<span th:text="${fail}"></span>
+		</div>
+	</div>
+
+	<!-- REGISTER -->
+	<div class="register-box">
+		<h3>Create Account</h3>
+
+		<form action="/register" method="post" th:object="${userDto}">
+
+			<div class="mb-3">
+				<label class="form-label">Name</label> <input type="text"
+					class="form-control" th:field="*{name}"> <span
+					class="error-text" th:errors="*{name}"></span>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Email</label> <input type="email"
+					class="form-control" th:field="*{email}"> <span
+					class="error-text" th:errors="*{email}"></span>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Mobile</label> <input type="number"
+					class="form-control" th:field="*{mobile}"> <span
+					class="error-text" th:errors="*{mobile}"></span>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Password</label> <input type="password"
+					class="form-control" th:field="*{password}"> <span
+					class="error-text" th:errors="*{password}"></span>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Confirm Password</label> <input
+					type="password" class="form-control" th:field="*{confirmPassword}">
+				<span class="error-text" th:errors="*{confirmPassword}"></span>
+			</div>
+
+			<div class="form-check mb-3">
+				<input class="form-check-input" type="checkbox" th:field="*{terms}">
+				<label class="form-check-label">I accept the terms &
+					conditions</label> <span class="error-text" th:errors="*{terms}"></span>
+			</div>
+
+			<button class="btn btn-primary">Register</button>
+
+			<div class="text-center mt-3 small-link">
+				Already have an account? <a href="/login">Login</a>
+			</div>
+
+		</form>
+	</div>
+
+	<script>
+document.addEventListener("DOMContentLoaded",()=>{
+	const toasts=document.querySelectorAll('.toastify');
+	toasts.forEach(t=>{
+		const btn=document.createElement('button');
+		btn.className='toastify-close';
+		btn.innerHTML='×';
+		t.appendChild(btn);
+
+		btn.onclick=()=>{
+			t.style.animation='toastOut .3s ease forwards';
+			setTimeout(()=>t.remove(),300);
+		};
+
+		setTimeout(()=>{
+			if(document.body.contains(t)){
+				t.style.animation='toastOut .3s ease forwards';
+				setTimeout(()=>t.remove(),300);
+			}
+		},3500);
+	});
+});
+</script>
+
+</body>
+</html>

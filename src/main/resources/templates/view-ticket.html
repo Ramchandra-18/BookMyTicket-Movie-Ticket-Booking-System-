@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Ticket Confirmed</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #020617;
+  --card: #0f172a;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+
+  --accent: #e11d48;
+  --success: #22c55e;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: var(--text);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* ===== TICKET CARD ===== */
+.ticket-card {
+  position: relative;
+  background: var(--card);
+  padding: 28px;
+  border-radius: 18px;
+  width: 380px;
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.9);
+  text-align: center;
+}
+
+/* ticket cut effect */
+.ticket-card::before,
+.ticket-card::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: var(--bg);
+  border-radius: 50%;
+}
+
+.ticket-card::before {
+  left: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ticket-card::after {
+  right: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ===== TITLE ===== */
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+/* ===== DETAILS ===== */
+.detail {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.detail span {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ===== DIVIDER ===== */
+.ticket-card hr {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 15px 0;
+}
+
+/* ===== QR ===== */
+.qr-box {
+  margin-top: 20px;
+}
+
+.qr-box h4 {
+  margin-bottom: 10px;
+}
+
+.qr-box img {
+  border-radius: 12px;
+  background: white;
+  padding: 8px;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  margin-top: 20px;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  font-weight: 700;
+  background: var(--accent);
+  color: white;
+  transition: 0.25s;
+}
+
+.btn:hover {
+  background: #be123c;
+  box-shadow: 0 10px 30px rgba(225,29,72,0.5);
+}
+
+/* ===== SUCCESS TEXT ===== */
+.success {
+  color: var(--success);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ticket-card">
+
+    <div class="title">🎟️ Booking Confirmed</div>
+
+    <!-- 🎬 MOVIE DETAILS -->
+    <div class="detail">🎬 Movie: <span th:text="${ticket.movieName}"></span></div>
+    <div class="detail">🏢 Theater: <span th:text="${ticket.theaterName}"></span></div>
+    <div class="detail">⏰ Time: <span th:text="${ticket.showTiming}"></span></div>
+    <div class="detail">📅 Date: <span th:text="${ticket.showDate}"></span></div>
+
+    <!-- 🎫 SEATS -->
+    <div class="detail">
+        🎟️ Seats:
+        <span th:text="${#strings.arrayJoin(ticket.seatNumber, ', ')}"></span>
+    </div>
+
+    <!-- 💰 AMOUNT -->
+    <div class="detail">
+        💰 Total:
+        ₹<span th:text="${ticket.ticketPrice * ticket.ticketCount}"></span>
+    </div>
+
+    <!-- 📱 QR -->
+    <div class="qr-box">
+        <h4>Scan QR</h4>
+        <img th:src="${ticket.qrUrl}" width="180"/>
+    </div>
+
+    <!-- 🚀 BUTTON -->
+    <button class="btn" onclick="goHome()">Proceed</button>
+
+</div>
+
+<script>
+function goHome(){
+    window.location.href = "/";
+}
+</script>
+
+</body>
+</html>

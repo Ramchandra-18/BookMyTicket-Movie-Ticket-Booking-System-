@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Users | BookMyTicket</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap"
+	rel="stylesheet">
+
+<style>
+:root {
+  --bg: #020617;
+  --card: #0f172a;
+  --card-2: #111827;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+
+  --accent: #e11d48;
+  --accent-glow: rgba(225,29,72,0.4);
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: var(--text);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #020617;
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+}
+
+.navbar-brand {
+  font-weight: 900;
+  color: var(--accent) !important;
+}
+
+.nav-link {
+  color: var(--muted) !important;
+}
+
+.nav-link:hover {
+  color: var(--accent) !important;
+}
+
+/* ===== CONTAINER ===== */
+.admin-container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+/* ===== HEADER ===== */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.admin-header h1 {
+  font-size: 1.8rem;
+  font-weight: 900;
+}
+
+/* BACK BUTTON */
+.back-link {
+  background: var(--accent);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  background: #be123c;
+  box-shadow: 0 10px 30px var(--accent-glow);
+  color: white;
+}
+
+/* ===== TABLE WRAPPER ===== */
+.table-wrapper {
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+}
+
+/* ===== TABLE ===== */
+.table {
+  margin: 0;
+  color: var(--text);
+}
+
+.table thead {
+  background: var(--card-2);
+}
+
+.table thead th {
+  padding: 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.table tbody td {
+  padding: 14px;
+  font-size: 0.9rem;
+}
+
+/* row hover */
+.table tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.table tbody tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+/* ===== USER TEXT ===== */
+.user-name {
+  font-weight: 600;
+}
+
+.user-email,
+.user-mobile {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.action-cell {
+  display: flex;
+  gap: 8px;
+}
+
+/* BLOCK */
+.btn-block {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  background: transparent;
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.btn-block:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* UNBLOCK */
+.btn-unblock {
+  border: 1px solid var(--success);
+  color: var(--success);
+  background: transparent;
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.btn-unblock:hover {
+  background: var(--success);
+  color: #022c22;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  padding: 70px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.empty-state p {
+  color: var(--muted);
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .action-cell {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+	<nav class="navbar navbar-expand-lg">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="/">🎬 BookMyTicket</a>
+			<div class="collapse navbar-collapse">
+				<ul class="navbar-nav ms-auto">
+					<li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+					<li class="nav-item"><a class="nav-link" href="/manage-users">Users</a></li>
+					<li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<div class="admin-container">
+
+		<div class="admin-header">
+			<h1>👥 Manage Users</h1>
+			<a href="/" class="back-link">← Home</a>
+		</div>
+
+		<!-- TABLE -->
+		<div th:if="${users != null && users.size() > 0}"
+			class="table-wrapper">
+			<table class="table">
+				<thead>
+					<tr>
+						<th>Name</th>
+						<th>Email</th>
+						<th>Mobile</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="user:${users}">
+						<td class="user-name" th:text="${user.name}"></td>
+						<td class="user-email" th:text="${user.email}"></td>
+						<td class="user-mobile" th:text="${user.mobile}"></td>
+						<td>
+							<div class="action-cell">
+								<a th:if="${!user.blocked}" th:href="'/block/'+${user.id}"
+									class="btn-block">Block</a> <a th:if="${user.blocked}"
+									th:href="'/un-block/'+${user.id}" class="btn-unblock">Unblock</a>
+							</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- EMPTY -->
+		<div th:if="${users == null || users.size() == 0}" class="empty-state">
+			<p>No users found</p>
+		</div>
+
+	</div>
+
+</body>
+</html>

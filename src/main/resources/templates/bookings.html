@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>My Bookings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #020617;
+  --card: #0f172a;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+
+  --accent: #e11d48;
+  --success: #22c55e;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: var(--text);
+  padding: 30px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  max-width: 700px;
+  margin: auto;
+}
+
+/* ===== HEADER ===== */
+h1 {
+  text-align: center;
+  font-weight: 800;
+  margin-bottom: 30px;
+}
+
+/* ===== EMPTY ===== */
+.empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* ===== TICKET CARD ===== */
+.card {
+  position: relative;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+/* ticket cut effect */
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: var(--bg);
+  border-radius: 50%;
+}
+
+.card::before {
+  top: 50%;
+  left: -10px;
+  transform: translateY(-50%);
+}
+
+.card::after {
+  top: 50%;
+  right: -10px;
+  transform: translateY(-50%);
+}
+
+/* ===== MOVIE NAME ===== */
+.card h3 {
+  font-weight: 800;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+/* ===== DETAILS ===== */
+.detail {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.detail span {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ===== AMOUNT ===== */
+.amount {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--success);
+}
+
+/* ===== DIVIDER ===== */
+.card hr {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 12px 0;
+}
+
+/* ===== HOVER ===== */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎟️ My Bookings</h1>
+
+<!-- ❌ If no bookings -->
+<p class="empty" th:if="${#lists.isEmpty(bookings)}">
+    No bookings yet...
+</p>
+
+<!-- ✅ If bookings exist -->
+<div th:if="${!#lists.isEmpty(bookings)}">
+
+    <div class="card" th:each="b : ${bookings}">
+        
+        <h3 th:text="${b.movieName}">Movie Name</h3>
+
+        <p class="detail">
+            📅 Date: <span th:text="${b.date}"></span>
+        </p>
+
+        <p class="detail">
+            🎫 Seats: <span th:text="${b.seats}"></span>
+        </p>
+
+        <p class="amount">
+            💰 ₹<span th:text="${b.totalAmount}"></span>
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Movies | BookMyTicket</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+	rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap"
+	rel="stylesheet">
+
+<style>
+:root {
+  --bg: #020617;
+  --card: #0f172a;
+  --card-2: #111827;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+
+  --accent: #e11d48;
+  --accent-glow: rgba(225,29,72,0.4);
+  --danger: #ef4444;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: var(--text);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #020617;
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+}
+
+.navbar-brand {
+  font-weight: 900;
+  color: var(--accent) !important;
+}
+
+.nav-link {
+  color: var(--muted) !important;
+}
+
+.nav-link:hover {
+  color: var(--accent) !important;
+}
+
+/* logout */
+.btn-logout {
+  background: var(--danger);
+  border: none;
+  color: white;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 6px 14px;
+}
+
+/* ===== CONTAINER ===== */
+.admin-container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+/* ===== HEADER ===== */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.admin-header h1 {
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+/* ADD BUTTON */
+.add-btn {
+  background: var(--accent);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.add-btn:hover {
+  background: #be123c;
+  box-shadow: 0 10px 30px var(--accent-glow);
+}
+
+/* ===== TABLE ===== */
+.table-wrapper {
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+}
+
+.table {
+  margin: 0;
+  color: var(--text);
+}
+
+.table thead {
+  background: var(--card-2);
+}
+
+.table thead th {
+  padding: 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.table tbody td {
+  padding: 14px;
+  font-size: 0.9rem;
+}
+
+/* row */
+.table tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.table tbody tr:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+/* ===== IMAGE ===== */
+.movie-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+/* ===== GENRE ===== */
+.movie-genre {
+  background: rgba(225,29,72,0.15);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ===== ACTION ===== */
+.action-cell {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-delete {
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  background: transparent;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.btn-delete:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* ===== EMPTY ===== */
+.empty-state {
+  text-align: center;
+  padding: 70px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.empty-state h2 {
+  font-weight: 900;
+}
+
+.empty-state p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .action-cell {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+	<!-- NAVBAR -->
+	<nav class="navbar navbar-expand-lg">
+		<div class="container-fluid">
+			<a class="navbar-brand" href="/">🎬 BookMyTicket</a>
+
+			<button class="navbar-toggler" type="button"
+				data-bs-toggle="collapse" data-bs-target="#navbarNav">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+
+			<div class="collapse navbar-collapse" id="navbarNav">
+				<ul class="navbar-nav ms-auto align-items-center gap-2">
+					<li class="nav-item"><a class="nav-link"
+						href="/admin-dashboard">Dashboard</a></li>
+					<li class="nav-item"><a class="nav-link" href="/manage-movies">Movies</a></li>
+					<li class="nav-item"><a class="nav-link"
+						href="/manage-theaters">Theaters</a></li>
+					<li class="nav-item"><a class="nav-link" href="/manage-users">Users</a></li>
+					<li class="nav-item"><button class="btn-logout"
+							onclick="location.href='/logout'">Logout</button></li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<!-- MAIN -->
+	<div class="admin-container">
+
+		<div class="admin-header">
+			<h1>🎬 Movies Management</h1>
+			<a href="/add-movie" class="add-btn">+ Add Movie</a>
+		</div>
+
+		<!-- TABLE -->
+		<div th:if="${!movies.isEmpty()}">
+			<div class="table-wrapper">
+				<table class="table">
+					<thead>
+						<tr>
+							<th>Image</th>
+							<th>Name</th>
+							<th>Genre</th>
+							<th>Duration</th>
+							<th>Languages</th>
+							<th>Release</th>
+							<th>Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="movie:${movies}">
+							<td><img th:src="${movie.imageLink}" class="movie-image"></td>
+							<td class="fw-semibold" th:text="${movie.name}"></td>
+							<td><span class="movie-genre" th:text="${movie.genre}"></span></td>
+							<td th:text="${movie.duration}"></td>
+							<td th:text="${movie.languages}"></td>
+							<td th:text="${movie.releaseDate}"></td>
+							<td>
+								<div class="action-cell">
+									<a th:href="'/delete-movie/'+${movie.id}" class="btn-delete">Delete</a>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+		<!-- EMPTY -->
+		<div th:if="${movies.isEmpty()}" class="empty-state">
+			<h2>🎞️ No Movies Yet</h2>
+			<p>Add your first movie to start ticket sales</p>
+			<a href="/add-movie" class="add-btn">+ Add Movie</a>
+		</div>
+
+	</div>
+
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
